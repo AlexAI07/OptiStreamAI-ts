@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280">
+  <title>OptiStreamAI — AI-Powered Data Quality for Video Streaming</title>
+  <meta name="description" content="OptiStreamAI is an AI/ML-powered data quality and observability platform purpose-built for U.S. video streaming workloads.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233B5BDB'/%3E%3Ctext x='50' y='65' font-size='52' font-family='system-ui' fill='white' text-anchor='middle' font-weight='700'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top header -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-logo"></span>
+    <span class="brand-name">OptiStreamAI</span>
+  </div>
+  <nav class="topnav">
+    <a href="#" data-view="dashboard" class="active">Dashboard</a>
+    <a href="#" data-view="ingestion">Ingestion</a>
+    <a href="#" data-view="anomaly">Anomaly Detection</a>
+    <a href="#" data-view="incidents">Incidents</a>
+    <a href="#" data-view="feedback">Feedback</a>
+  </nav>
+  <div class="topbar-right">
+    <button id="btn-tour" class="btn-tour" title="Auto-tour all 5 views — perfect for screen-recording with voiceover">▶ Demo Tour</button>
+    <span class="env-pill">Synthetic data · v1.4.2</span>
+    <span class="user-avatar">AM</span>
+  </div>
+</header>
+
+<!-- Main layout -->
+<div class="layout">
+
+  <!-- Filters sidebar -->
+  <aside class="filters">
+    <h3>Filters</h3>
+
+    <label class="filter-label">Date Range</label>
+    <select id="filter-date">
+      <option value="all">All</option>
+      <option value="24h" selected>Last 24 hours</option>
+      <option value="7d">Last 7 days</option>
+      <option value="30d">Last 30 days</option>
+    </select>
+
+    <label class="filter-label">Platform</label>
+    <select id="filter-platform">
+      <option value="all" selected>All</option>
+      <option value="ott">OTT Streaming</option>
+      <option value="fast">FAST Channels</option>
+      <option value="hvod">HVOD</option>
+      <option value="live">Live Sports</option>
+    </select>
+
+    <label class="filter-label">Region</label>
+    <select id="filter-region">
+      <option value="all" selected>All</option>
+      <option value="us-east">US-East</option>
+      <option value="us-west">US-West</option>
+      <option value="eu">EU</option>
+      <option value="latam">LATAM</option>
+      <option value="apac">APAC</option>
+    </select>
+
+    <label class="filter-label">Stream Type</label>
+    <select id="filter-stream">
+      <option value="all" selected>All</option>
+      <option value="playback">Playback Telemetry</option>
+      <option value="ad">Ad Telemetry</option>
+      <option value="user">User Engagement</option>
+      <option value="qoe">QoE Metrics</option>
+    </select>
+
+    <button id="apply-filters" class="btn-apply">Apply</button>
+
+    <div class="filter-meta">
+      <p><strong>Synthetic-data mode</strong></p>
+      <p>This is a demo build using deterministic synthetic streaming telemetry. No PII. No customer data.</p>
+    </div>
+  </aside>
+
+  <!-- Main content area -->
+  <main class="content">
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <section id="view-dashboard" class="view">
+      <div class="page-header">
+        <h1>Data Quality Dashboard</h1>
+        <p class="page-sub">Real-time health of streaming telemetry across all pipelines.</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile">
+          <span class="kpi-label">Valid Events</span>
+          <span class="kpi-value">5.2M</span>
+          <span class="kpi-delta positive">+4.1% vs yesterday</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Rejected Events</span>
+          <span class="kpi-value">32K</span>
+          <span class="kpi-delta negative">+12.3% vs yesterday</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Anomaly Rate</span>
+          <span class="kpi-value">1.8%</span>
+          <span class="kpi-delta neutral">stable</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Data Latency (ms)</span>
+          <span class="kpi-value">240</span>
+          <span class="kpi-delta positive">-18ms vs yesterday</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Data Quality Score Over Time</h2>
+          <span class="card-meta">Composite score · Last 24 hours</span>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-dq-score"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Data Issues</h2>
+          <span class="card-meta">Most recent 6 incidents</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Severity</th>
+              <th>Issue Type</th>
+              <th>Affected Stream</th>
+              <th>Root Cause</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-recent-issues"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== INGESTION VIEW ===== -->
+    <section id="view-ingestion" class="view" hidden>
+      <div class="page-header">
+        <h1>Ingestion Monitoring</h1>
+        <p class="page-sub">Throughput, error rate, and log trace across all ingestion streams.</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile">
+          <span class="kpi-label">Active Streams</span>
+          <span class="kpi-value">28</span>
+          <span class="kpi-delta positive">all healthy</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Avg Throughput</span>
+          <span class="kpi-value">1.12M/s</span>
+          <span class="kpi-delta positive">+6.2% peak hr</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Avg Lag</span>
+          <span class="kpi-value">220 ms</span>
+          <span class="kpi-delta positive">under SLO</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Error Rate</span>
+          <span class="kpi-value">0.31%</span>
+          <span class="kpi-delta neutral">within band</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Event Ingestion Throughput (events/sec)</h2>
+          <span class="card-meta">Playback · Ad · User Engagement · Last 24h</span>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-ingestion"></canvas></div>
+        <div class="legend">
+          <span class="legend-dot" style="background:#3B82F6"></span> Playback
+          <span class="legend-dot" style="background:#F59E0B; margin-left:24px"></span> Ad Telemetry
+          <span class="legend-dot" style="background:#10B981; margin-left:24px"></span> User Engagement
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Ingestion Streams Health</h2>
+          <span class="card-meta">28 active streams · live status</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Stream Name</th>
+              <th>Status</th>
+              <th>Events Received</th>
+              <th>Errors</th>
+              <th>Lag (ms)</th>
+              <th>Last Updated</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-streams"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Ingestion Logs</h2>
+          <span class="card-meta">Latest 10 events</span>
+        </div>
+        <div class="logs" id="ingestion-logs"></div>
+      </div>
+    </section>
+
+    <!-- ===== ANOMALY DETECTION VIEW ===== -->
+    <section id="view-anomaly" class="view" hidden>
+      <div class="page-header">
+        <h1>Anomaly Detection Console</h1>
+        <p class="page-sub">Ensemble model output (Isolation Forest + ARIMA) and investigation workflow.</p>
+      </div>
+
+      <div class="subnav">
+        <a href="#" class="active">Overview</a>
+        <a href="#">Model Output</a>
+        <a href="#">Feature Metrics</a>
+        <a href="#">Thresholds</a>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile">
+          <span class="kpi-label">Total Anomalies Today</span>
+          <span class="kpi-value">28</span>
+          <span class="kpi-delta neutral">7-day avg 24</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Critical Anomalies</span>
+          <span class="kpi-value">6</span>
+          <span class="kpi-delta negative">+2 vs avg</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Model Confidence</span>
+          <span class="kpi-value">94%</span>
+          <span class="kpi-delta positive">trending up</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Streams Affected</span>
+          <span class="kpi-value">7</span>
+          <span class="kpi-delta neutral">of 28 active</span>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-header">
+            <h2>Anomaly Score Over Time</h2>
+            <span class="card-meta">Composite anomaly score · Last 24 hours</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-anomaly-score"></canvas></div>
+        </div>
+        <div class="card sidebar-card">
+          <h3>Selected Anomaly</h3>
+          <div class="sidebar-section">
+            <span class="sidebar-label">Root Cause Hypothesis</span>
+            <p>Misconfigured CDN cache causing inconsistent manifests in US-East HVOD.</p>
+          </div>
+          <div class="sidebar-section">
+            <span class="sidebar-label">Anomaly Summary</span>
+            <p>Score <strong>0.92</strong> at <strong>11:05 UTC</strong>. Model confidence 94%. KPIs impacted: plays, buffering.</p>
+          </div>
+          <div class="sidebar-section">
+            <span class="sidebar-label">Feature Contributions</span>
+            <ul class="feature-list">
+              <li><span>Plays drop</span><span class="bar"><span style="width:84%"></span></span><span>42%</span></li>
+              <li><span>Buffering errors</span><span class="bar"><span style="width:66%"></span></span><span>33%</span></li>
+              <li><span>Latency spike</span><span class="bar"><span style="width:36%"></span></span><span>18%</span></li>
+              <li><span>Geo skew</span><span class="bar"><span style="width:14%"></span></span><span>7%</span></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <button class="btn-primary">Open Incident</button>
+            <button class="btn-secondary">Suppress</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Anomalies</h2>
+          <span class="card-meta">Last 24 hours · ranked by score</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Stream</th>
+              <th>Score</th>
+              <th>Severity</th>
+              <th>Model</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-anomalies"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== INCIDENTS VIEW ===== -->
+    <section id="view-incidents" class="view" hidden>
+      <div class="page-header">
+        <h1>Incident Correlation Center</h1>
+        <p class="page-sub">Active incidents with correlated anomaly context and root-cause analysis.</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile">
+          <span class="kpi-label">Open Incidents</span>
+          <span class="kpi-value">4</span>
+          <span class="kpi-delta neutral">2 acknowledged</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Critical</span>
+          <span class="kpi-value">1</span>
+          <span class="kpi-delta negative">SLA breach risk</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Avg Duration</span>
+          <span class="kpi-value">42 min</span>
+          <span class="kpi-delta positive">-12 min vs avg</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">MTTR</span>
+          <span class="kpi-value">1.3 hr</span>
+          <span class="kpi-delta positive">trending down</span>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-header">
+            <h2>Correlation Map</h2>
+            <span class="card-meta">Pipeline propagation of INC-2317</span>
+          </div>
+          <div class="corr-map">
+            <div class="corr-node ok">Data Source</div>
+            <span class="corr-arrow"></span>
+            <div class="corr-node warn">Ingestion</div>
+            <span class="corr-arrow"></span>
+            <div class="corr-node warn">Validation</div>
+            <span class="corr-arrow"></span>
+            <div class="corr-node crit">ML Model</div>
+            <span class="corr-arrow"></span>
+            <div class="corr-node crit">API</div>
+            <span class="corr-arrow"></span>
+            <div class="corr-node warn">Dashboard View</div>
+          </div>
+        </div>
+        <div class="card sidebar-card">
+          <h3>Root Cause Analysis</h3>
+          <div class="sidebar-section">
+            <span class="sidebar-label">Suspected Root Cause</span>
+            <p>Misconfigured CDN cache invalidation propagated stale manifests in US-East.</p>
+          </div>
+          <div class="sidebar-section">
+            <span class="sidebar-label">Related Code Change</span>
+            <p>Deployment <code>#5487</code> — ingestion gateway config update (Apr 1, 09:45 UTC).</p>
+          </div>
+          <div class="sidebar-section">
+            <span class="sidebar-label">Recommended Remediation</span>
+            <p>Roll back gateway config, purge CDN cache, rerun validation jobs, notify partners.</p>
+          </div>
+          <div class="sidebar-section">
+            <button class="btn-primary">Trigger Runbook</button>
+            <button class="btn-secondary">Escalate</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Correlated Events</h2>
+          <span class="card-meta">Timeline view · INC-2317</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Component</th>
+              <th>Event Type</th>
+              <th>Impact</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-corr-events"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== FEEDBACK VIEW ===== -->
+    <section id="view-feedback" class="view" hidden>
+      <div class="page-header">
+        <h1>Feedback Loop &amp; Model Improvement</h1>
+        <p class="page-sub">Track investigations, capture QA feedback, and continuously improve detection.</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile">
+          <span class="kpi-label">Open Reviews</span>
+          <span class="kpi-value">3</span>
+          <span class="kpi-delta neutral">2 due today</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Awaiting Retrain</span>
+          <span class="kpi-value">1</span>
+          <span class="kpi-delta neutral">scheduled 18:00 UTC</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Model Updates</span>
+          <span class="kpi-value">2</span>
+          <span class="kpi-delta positive">this week</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Closed Loops</span>
+          <span class="kpi-value">7</span>
+          <span class="kpi-delta positive">7-day total</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Feedback Timeline</h2>
+          <span class="card-meta">Most recent investigation cycle · INC-2317</span>
+        </div>
+        <div class="timeline">
+          <div class="timeline-step">
+            <span class="t-time">10:45</span>
+            <span class="t-dot"></span>
+            <span class="t-label">Anomaly opened</span>
+            <span class="t-sub">US-East HVOD</span>
+          </div>
+          <div class="timeline-step">
+            <span class="t-time">11:10</span>
+            <span class="t-dot"></span>
+            <span class="t-label">QA assigned</span>
+            <span class="t-sub">A. Rivera</span>
+          </div>
+          <div class="timeline-step">
+            <span class="t-time">11:45</span>
+            <span class="t-dot"></span>
+            <span class="t-label">Root cause identified</span>
+            <span class="t-sub">CDN cache</span>
+          </div>
+          <div class="timeline-step">
+            <span class="t-time">12:15</span>
+            <span class="t-dot"></span>
+            <span class="t-label">Retrain request</span>
+            <span class="t-sub">Model Ops</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Feedback Items</h2>
+          <span class="card-meta">Active + recently closed</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Incident ID</th>
+              <th>Owner</th>
+              <th>Root Cause</th>
+              <th>Resolution</th>
+              <th>Model Update</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-feedback"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Demo-mode caption overlay -->
+<div id="tour-overlay" hidden>
+  <div class="tour-progress"><div id="tour-progress-bar"></div></div>
+  <div class="tour-caption">
+    <span class="tour-time" id="tour-time">0:00 / 2:00</span>
+    <span class="tour-text" id="tour-text"></span>
+    <button id="tour-stop" class="tour-stop">Stop</button>
+  </div>
+</div>
+
+<footer class="appfooter">
+  <span>OptiStreamAI · Ronex Solutions LLC d/b/a OptiStreamAI · Florida, USA · Confidential · 2026</span>
+  <span>hello@optistreamai.com · calendly.com/optistreamai</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
