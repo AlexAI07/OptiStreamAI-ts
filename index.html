@@ -1,506 +1,450 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=1280">
-  <title>OptiStreamAI — AI-Powered Data Quality for Video Streaming</title>
-  <meta name="description" content="OptiStreamAI is an AI/ML-powered data quality and observability platform purpose-built for U.S. video streaming workloads.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233B5BDB'/%3E%3Ctext x='50' y='65' font-size='52' font-family='system-ui' fill='white' text-anchor='middle' font-weight='700'%3EO%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OptiStreamAI — AI-Powered Data Quality for U.S. Video Streaming</title>
+<meta name="description" content="OptiStreamAI is the streaming-native data quality and observability platform. Catch the data-quality regressions that cost streaming companies real revenue — in minutes, not weeks. 14-day technical evaluation. No cost, no commitment.">
+
+<meta property="og:title" content="OptiStreamAI — AI-Powered Data Quality for Video Streaming">
+<meta property="og:description" content="The streaming-native data quality platform. Ensemble ML model catches anomalies that rule-based tools miss. 14-day evaluation, no cost.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://optistreamai.com">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233B5BDB'/%3E%3Ctext x='50' y='68' font-size='56' font-family='system-ui' fill='white' text-anchor='middle' font-weight='800'%3EO%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- Top header -->
-<header class="topbar">
-  <div class="brand">
-    <span class="brand-logo"></span>
-    <span class="brand-name">OptiStreamAI</span>
-  </div>
-  <nav class="topnav">
-    <a href="#" data-view="dashboard" class="active">Dashboard</a>
-    <a href="#" data-view="ingestion">Ingestion</a>
-    <a href="#" data-view="anomaly">Anomaly Detection</a>
-    <a href="#" data-view="incidents">Incidents</a>
-    <a href="#" data-view="feedback">Feedback</a>
-  </nav>
-  <div class="topbar-right">
-    <button id="btn-tour" class="btn-tour" title="Auto-tour all 5 views — perfect for screen-recording with voiceover">▶ Demo Tour</button>
-    <span class="env-pill">Synthetic data · v1.4.2</span>
-    <span class="user-avatar">AM</span>
+<!-- ============== TOP NAV ============== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark"></span>
+      <span class="logo-text">OptiStreamAI</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#product">Product</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#founder">About</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="app/" class="btn-ghost">Live demo →</a>
+      <a href="#pilot" class="btn-primary">Start 14-day pilot</a>
+    </div>
   </div>
 </header>
 
-<!-- Main layout -->
-<div class="layout">
-
-  <!-- Filters sidebar -->
-  <aside class="filters">
-    <h3>Filters</h3>
-
-    <label class="filter-label">Date Range</label>
-    <select id="filter-date">
-      <option value="all">All</option>
-      <option value="24h" selected>Last 24 hours</option>
-      <option value="7d">Last 7 days</option>
-      <option value="30d">Last 30 days</option>
-    </select>
-
-    <label class="filter-label">Platform</label>
-    <select id="filter-platform">
-      <option value="all" selected>All</option>
-      <option value="ott">OTT Streaming</option>
-      <option value="fast">FAST Channels</option>
-      <option value="hvod">HVOD</option>
-      <option value="live">Live Sports</option>
-    </select>
-
-    <label class="filter-label">Region</label>
-    <select id="filter-region">
-      <option value="all" selected>All</option>
-      <option value="us-east">US-East</option>
-      <option value="us-west">US-West</option>
-      <option value="eu">EU</option>
-      <option value="latam">LATAM</option>
-      <option value="apac">APAC</option>
-    </select>
-
-    <label class="filter-label">Stream Type</label>
-    <select id="filter-stream">
-      <option value="all" selected>All</option>
-      <option value="playback">Playback Telemetry</option>
-      <option value="ad">Ad Telemetry</option>
-      <option value="user">User Engagement</option>
-      <option value="qoe">QoE Metrics</option>
-    </select>
-
-    <button id="apply-filters" class="btn-apply">Apply</button>
-
-    <div class="filter-meta">
-      <p><strong>Synthetic-data mode</strong></p>
-      <p>This is a demo build using deterministic synthetic streaming telemetry. No PII. No customer data.</p>
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="hero-badge">⚡ Built for U.S. video streaming</span>
+      <h1>The data-quality<br>regressions costing<br>your streaming<br>business <span class="grad">real money</span>.</h1>
+      <p class="hero-sub">OptiStreamAI is the AI/ML data quality and observability platform purpose-built for video streaming workloads. We catch silent pipeline failures, schema drift, and anomalies in <strong>minutes</strong> — not the three weeks it takes your CFO to notice the revenue leak.</p>
+      <div class="hero-ctas">
+        <a href="#pilot" class="btn-primary big">Start a 14-day evaluation</a>
+        <a href="app/?tour=1" class="btn-secondary big">▶ Watch 2-min demo</a>
+      </div>
+      <div class="hero-meta">
+        <span>✓ No PII access required</span>
+        <span>✓ Non-production data only</span>
+        <span>✓ No obligation to extend</span>
+      </div>
     </div>
-  </aside>
-
-  <!-- Main content area -->
-  <main class="content">
-
-    <!-- ===== DASHBOARD VIEW ===== -->
-    <section id="view-dashboard" class="view">
-      <div class="page-header">
-        <h1>Data Quality Dashboard</h1>
-        <p class="page-sub">Real-time health of streaming telemetry across all pipelines.</p>
-      </div>
-
-      <div class="kpi-row">
-        <div class="kpi-tile">
-          <span class="kpi-label">Valid Events</span>
-          <span class="kpi-value">5.2M</span>
-          <span class="kpi-delta positive">+4.1% vs yesterday</span>
+    <div class="hero-visual">
+      <div class="hero-dashboard">
+        <div class="hero-dash-header">
+          <span class="hero-dot red"></span>
+          <span class="hero-dot yellow"></span>
+          <span class="hero-dot green"></span>
+          <span class="hero-dash-title">OptiStreamAI · Anomaly Detection Console</span>
         </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Rejected Events</span>
-          <span class="kpi-value">32K</span>
-          <span class="kpi-delta negative">+12.3% vs yesterday</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Anomaly Rate</span>
-          <span class="kpi-value">1.8%</span>
-          <span class="kpi-delta neutral">stable</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Data Latency (ms)</span>
-          <span class="kpi-value">240</span>
-          <span class="kpi-delta positive">-18ms vs yesterday</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Data Quality Score Over Time</h2>
-          <span class="card-meta">Composite score · Last 24 hours</span>
-        </div>
-        <div class="chart-wrap"><canvas id="chart-dq-score"></canvas></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Recent Data Issues</h2>
-          <span class="card-meta">Most recent 6 incidents</span>
-        </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Timestamp</th>
-              <th>Severity</th>
-              <th>Issue Type</th>
-              <th>Affected Stream</th>
-              <th>Root Cause</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="tbl-recent-issues"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ===== INGESTION VIEW ===== -->
-    <section id="view-ingestion" class="view" hidden>
-      <div class="page-header">
-        <h1>Ingestion Monitoring</h1>
-        <p class="page-sub">Throughput, error rate, and log trace across all ingestion streams.</p>
-      </div>
-
-      <div class="kpi-row">
-        <div class="kpi-tile">
-          <span class="kpi-label">Active Streams</span>
-          <span class="kpi-value">28</span>
-          <span class="kpi-delta positive">all healthy</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Avg Throughput</span>
-          <span class="kpi-value">1.12M/s</span>
-          <span class="kpi-delta positive">+6.2% peak hr</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Avg Lag</span>
-          <span class="kpi-value">220 ms</span>
-          <span class="kpi-delta positive">under SLO</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Error Rate</span>
-          <span class="kpi-value">0.31%</span>
-          <span class="kpi-delta neutral">within band</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Event Ingestion Throughput (events/sec)</h2>
-          <span class="card-meta">Playback · Ad · User Engagement · Last 24h</span>
-        </div>
-        <div class="chart-wrap"><canvas id="chart-ingestion"></canvas></div>
-        <div class="legend">
-          <span class="legend-dot" style="background:#3B82F6"></span> Playback
-          <span class="legend-dot" style="background:#F59E0B; margin-left:24px"></span> Ad Telemetry
-          <span class="legend-dot" style="background:#10B981; margin-left:24px"></span> User Engagement
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Ingestion Streams Health</h2>
-          <span class="card-meta">28 active streams · live status</span>
-        </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Stream Name</th>
-              <th>Status</th>
-              <th>Events Received</th>
-              <th>Errors</th>
-              <th>Lag (ms)</th>
-              <th>Last Updated</th>
-            </tr>
-          </thead>
-          <tbody id="tbl-streams"></tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Ingestion Logs</h2>
-          <span class="card-meta">Latest 10 events</span>
-        </div>
-        <div class="logs" id="ingestion-logs"></div>
-      </div>
-    </section>
-
-    <!-- ===== ANOMALY DETECTION VIEW ===== -->
-    <section id="view-anomaly" class="view" hidden>
-      <div class="page-header">
-        <h1>Anomaly Detection Console</h1>
-        <p class="page-sub">Ensemble model output (Isolation Forest + ARIMA) and investigation workflow.</p>
-      </div>
-
-      <div class="subnav">
-        <a href="#" class="active">Overview</a>
-        <a href="#">Model Output</a>
-        <a href="#">Feature Metrics</a>
-        <a href="#">Thresholds</a>
-      </div>
-
-      <div class="kpi-row">
-        <div class="kpi-tile">
-          <span class="kpi-label">Total Anomalies Today</span>
-          <span class="kpi-value">28</span>
-          <span class="kpi-delta neutral">7-day avg 24</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Critical Anomalies</span>
-          <span class="kpi-value">6</span>
-          <span class="kpi-delta negative">+2 vs avg</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Model Confidence</span>
-          <span class="kpi-value">94%</span>
-          <span class="kpi-delta positive">trending up</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Streams Affected</span>
-          <span class="kpi-value">7</span>
-          <span class="kpi-delta neutral">of 28 active</span>
-        </div>
-      </div>
-
-      <div class="split">
-        <div class="card">
-          <div class="card-header">
-            <h2>Anomaly Score Over Time</h2>
-            <span class="card-meta">Composite anomaly score · Last 24 hours</span>
+        <div class="hero-dash-body">
+          <div class="hero-stat-row">
+            <div class="hero-stat"><span>Total Anomalies</span><strong>28</strong></div>
+            <div class="hero-stat"><span>Critical</span><strong>6</strong></div>
+            <div class="hero-stat"><span>Confidence</span><strong>94%</strong></div>
+            <div class="hero-stat"><span>Streams</span><strong>7</strong></div>
           </div>
-          <div class="chart-wrap"><canvas id="chart-anomaly-score"></canvas></div>
-        </div>
-        <div class="card sidebar-card">
-          <h3>Selected Anomaly</h3>
-          <div class="sidebar-section">
-            <span class="sidebar-label">Root Cause Hypothesis</span>
-            <p>Misconfigured CDN cache causing inconsistent manifests in US-East HVOD.</p>
+          <div class="hero-chart">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,90 L25,82 L50,86 L75,78 L100,84 L125,72 L150,30 L175,76 L200,80 L225,68 L250,84 L275,55 L300,82 L325,78 L350,86 L375,82 L400,84 L400,120 L0,120 Z" fill="url(#hg)"/>
+              <path d="M0,90 L25,82 L50,86 L75,78 L100,84 L125,72 L150,30 L175,76 L200,80 L225,68 L250,84 L275,55 L300,82 L325,78 L350,86 L375,82 L400,84" stroke="#F59E0B" stroke-width="2.5" fill="none"/>
+              <circle cx="150" cy="30" r="5" fill="#EF4444" stroke="white" stroke-width="2"/>
+            </svg>
+            <span class="hero-chart-label">↗ Anomaly Score 0.92 at 11:05 UTC</span>
           </div>
-          <div class="sidebar-section">
-            <span class="sidebar-label">Anomaly Summary</span>
-            <p>Score <strong>0.92</strong> at <strong>11:05 UTC</strong>. Model confidence 94%. KPIs impacted: plays, buffering.</p>
-          </div>
-          <div class="sidebar-section">
-            <span class="sidebar-label">Feature Contributions</span>
-            <ul class="feature-list">
-              <li><span>Plays drop</span><span class="bar"><span style="width:84%"></span></span><span>42%</span></li>
-              <li><span>Buffering errors</span><span class="bar"><span style="width:66%"></span></span><span>33%</span></li>
-              <li><span>Latency spike</span><span class="bar"><span style="width:36%"></span></span><span>18%</span></li>
-              <li><span>Geo skew</span><span class="bar"><span style="width:14%"></span></span><span>7%</span></li>
-            </ul>
-          </div>
-          <div class="sidebar-section">
-            <button class="btn-primary">Open Incident</button>
-            <button class="btn-secondary">Suppress</button>
+          <div class="hero-mini-table">
+            <div class="hero-row"><span>11:05</span><span>US-East HVOD</span><span class="badge badge-red">Critical</span></div>
+            <div class="hero-row"><span>11:40</span><span>EU-Live</span><span class="badge badge-orange">High</span></div>
+            <div class="hero-row"><span>09:22</span><span>LATAM FAST</span><span class="badge badge-orange">High</span></div>
           </div>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Recent Anomalies</h2>
-          <span class="card-meta">Last 24 hours · ranked by score</span>
-        </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Timestamp</th>
-              <th>Stream</th>
-              <th>Score</th>
-              <th>Severity</th>
-              <th>Model</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="tbl-anomalies"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ===== INCIDENTS VIEW ===== -->
-    <section id="view-incidents" class="view" hidden>
-      <div class="page-header">
-        <h1>Incident Correlation Center</h1>
-        <p class="page-sub">Active incidents with correlated anomaly context and root-cause analysis.</p>
-      </div>
-
-      <div class="kpi-row">
-        <div class="kpi-tile">
-          <span class="kpi-label">Open Incidents</span>
-          <span class="kpi-value">4</span>
-          <span class="kpi-delta neutral">2 acknowledged</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Critical</span>
-          <span class="kpi-value">1</span>
-          <span class="kpi-delta negative">SLA breach risk</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Avg Duration</span>
-          <span class="kpi-value">42 min</span>
-          <span class="kpi-delta positive">-12 min vs avg</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">MTTR</span>
-          <span class="kpi-value">1.3 hr</span>
-          <span class="kpi-delta positive">trending down</span>
-        </div>
-      </div>
-
-      <div class="split">
-        <div class="card">
-          <div class="card-header">
-            <h2>Correlation Map</h2>
-            <span class="card-meta">Pipeline propagation of INC-2317</span>
-          </div>
-          <div class="corr-map">
-            <div class="corr-node ok">Data Source</div>
-            <span class="corr-arrow"></span>
-            <div class="corr-node warn">Ingestion</div>
-            <span class="corr-arrow"></span>
-            <div class="corr-node warn">Validation</div>
-            <span class="corr-arrow"></span>
-            <div class="corr-node crit">ML Model</div>
-            <span class="corr-arrow"></span>
-            <div class="corr-node crit">API</div>
-            <span class="corr-arrow"></span>
-            <div class="corr-node warn">Dashboard View</div>
-          </div>
-        </div>
-        <div class="card sidebar-card">
-          <h3>Root Cause Analysis</h3>
-          <div class="sidebar-section">
-            <span class="sidebar-label">Suspected Root Cause</span>
-            <p>Misconfigured CDN cache invalidation propagated stale manifests in US-East.</p>
-          </div>
-          <div class="sidebar-section">
-            <span class="sidebar-label">Related Code Change</span>
-            <p>Deployment <code>#5487</code> — ingestion gateway config update (Apr 1, 09:45 UTC).</p>
-          </div>
-          <div class="sidebar-section">
-            <span class="sidebar-label">Recommended Remediation</span>
-            <p>Roll back gateway config, purge CDN cache, rerun validation jobs, notify partners.</p>
-          </div>
-          <div class="sidebar-section">
-            <button class="btn-primary">Trigger Runbook</button>
-            <button class="btn-secondary">Escalate</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Correlated Events</h2>
-          <span class="card-meta">Timeline view · INC-2317</span>
-        </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Timestamp</th>
-              <th>Component</th>
-              <th>Event Type</th>
-              <th>Impact</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody id="tbl-corr-events"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ===== FEEDBACK VIEW ===== -->
-    <section id="view-feedback" class="view" hidden>
-      <div class="page-header">
-        <h1>Feedback Loop &amp; Model Improvement</h1>
-        <p class="page-sub">Track investigations, capture QA feedback, and continuously improve detection.</p>
-      </div>
-
-      <div class="kpi-row">
-        <div class="kpi-tile">
-          <span class="kpi-label">Open Reviews</span>
-          <span class="kpi-value">3</span>
-          <span class="kpi-delta neutral">2 due today</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Awaiting Retrain</span>
-          <span class="kpi-value">1</span>
-          <span class="kpi-delta neutral">scheduled 18:00 UTC</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Model Updates</span>
-          <span class="kpi-value">2</span>
-          <span class="kpi-delta positive">this week</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">Closed Loops</span>
-          <span class="kpi-value">7</span>
-          <span class="kpi-delta positive">7-day total</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Feedback Timeline</h2>
-          <span class="card-meta">Most recent investigation cycle · INC-2317</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-step">
-            <span class="t-time">10:45</span>
-            <span class="t-dot"></span>
-            <span class="t-label">Anomaly opened</span>
-            <span class="t-sub">US-East HVOD</span>
-          </div>
-          <div class="timeline-step">
-            <span class="t-time">11:10</span>
-            <span class="t-dot"></span>
-            <span class="t-label">QA assigned</span>
-            <span class="t-sub">A. Rivera</span>
-          </div>
-          <div class="timeline-step">
-            <span class="t-time">11:45</span>
-            <span class="t-dot"></span>
-            <span class="t-label">Root cause identified</span>
-            <span class="t-sub">CDN cache</span>
-          </div>
-          <div class="timeline-step">
-            <span class="t-time">12:15</span>
-            <span class="t-dot"></span>
-            <span class="t-label">Retrain request</span>
-            <span class="t-sub">Model Ops</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Feedback Items</h2>
-          <span class="card-meta">Active + recently closed</span>
-        </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Incident ID</th>
-              <th>Owner</th>
-              <th>Root Cause</th>
-              <th>Resolution</th>
-              <th>Model Update</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="tbl-feedback"></tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<!-- Demo-mode caption overlay -->
-<div id="tour-overlay" hidden>
-  <div class="tour-progress"><div id="tour-progress-bar"></div></div>
-  <div class="tour-caption">
-    <span class="tour-time" id="tour-time">0:00 / 2:00</span>
-    <span class="tour-text" id="tour-text"></span>
-    <button id="tour-stop" class="tour-stop">Stop</button>
+      <div class="hero-glow"></div>
+    </div>
   </div>
-</div>
+</section>
 
-<footer class="appfooter">
-  <span>OptiStreamAI · Ronex Solutions LLC d/b/a OptiStreamAI · Florida, USA · Confidential · 2026</span>
-  <span>hello@optistreamai.com · calendly.com/optistreamai</span>
+<!-- ============== TRUST STRIP ============== -->
+<section class="trust">
+  <div class="container">
+    <span class="trust-label">Built on production-validated technology · Founded by senior engineers from</span>
+    <div class="trust-logos">
+      <span class="trust-logo">Paramount Global</span>
+      <span class="trust-logo">Pluto TV</span>
+      <span class="trust-logo">IEEE Senior</span>
+      <span class="trust-logo">ACM Professional</span>
+      <span class="trust-logo">TAJET 2024</span>
+      <span class="trust-logo">AI Time Journal</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PROBLEM ============== -->
+<section class="section" id="problem">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The problem</span>
+      <h2>Streaming platforms are flying blind on the metrics that drive revenue.</h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">🔇</div>
+        <h3>Silent pipeline failures</h3>
+        <p>Data bugs go undetected for days. Bad recommendations, broken funnels, missing ad impressions — directly impacting ARPU and churn before anyone notices.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">⏱️</div>
+        <h3>30-40% engineering waste</h3>
+        <p>Senior data engineers spend nearly half their time chasing data bugs instead of building product. Manual QA does not scale to 100M+ events per day.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🛠️</div>
+        <h3>Generic tools miss it</h3>
+        <p>Datadog, New Relic, Splunk detect infrastructure failures — not data-quality regressions. Rule-based tools like Great Expectations are brittle on streaming workloads.</p>
+      </div>
+    </div>
+    <div class="problem-stat-row">
+      <div class="problem-stat">
+        <strong>100M+</strong>
+        <span>data events/day per streaming platform</span>
+      </div>
+      <div class="problem-stat">
+        <strong>$43.97B</strong>
+        <span>U.S. streaming market 2024 → $54.66B by 2027</span>
+      </div>
+      <div class="problem-stat">
+        <strong>2,532</strong>
+        <span>U.S. streaming companies needing reliable telemetry</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PRODUCT / FOUR MODULES ============== -->
+<section class="section section-alt" id="product">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The platform</span>
+      <h2>Four modules, one platform, purpose-built for streaming.</h2>
+      <p class="section-lede">Core components validated in production at Paramount Global / Pluto TV. Deploys as a Python library, or as Google BigQuery ML models running inside your data warehouse with zero infrastructure footprint.</p>
+    </div>
+    <div class="modules-grid">
+      <div class="module">
+        <div class="module-num">01</div>
+        <h3>Anomaly Detection</h3>
+        <p>Ensemble of Isolation Forest, ARIMA, and Prophet models tuned for time-series streaming data. Catches the regressions that rule-based systems miss.</p>
+        <ul class="module-bullets">
+          <li>Detects 95%+ of streaming-data anomalies</li>
+          <li>&lt;5 min mean time to detection (MTTD)</li>
+          <li>Self-tuning baseline windows</li>
+        </ul>
+      </div>
+      <div class="module">
+        <div class="module-num">02</div>
+        <h3>Data Validation</h3>
+        <p>Declarative quality rules engine. Schema, freshness, completeness, consistency — with self-healing assertions that adapt to upstream changes.</p>
+        <ul class="module-bullets">
+          <li>YAML-defined rules, version-controlled</li>
+          <li>Self-heals on schema renames</li>
+          <li>40-60% fewer false-positive alerts</li>
+        </ul>
+      </div>
+      <div class="module">
+        <div class="module-num">03</div>
+        <h3>AI-Driven QA</h3>
+        <p>Auto-generates test suites from data schemas. Learns expected ranges, cardinalities, and distributions over a 7-day baseline. No tests to write.</p>
+        <ul class="module-bullets">
+          <li>Auto-generated from schemas</li>
+          <li>Continuously learns expected distributions</li>
+          <li>30% reduction in manual QA hours</li>
+        </ul>
+      </div>
+      <div class="module">
+        <div class="module-num">04</div>
+        <h3>Observability</h3>
+        <p>Real-time dashboards, configurable alerts, KPI tracking, root-cause hints. Routes to Slack and PagerDuty. Integrates with Looker and Grafana.</p>
+        <ul class="module-bullets">
+          <li>Pre-built streaming-specific KPIs</li>
+          <li>Incident correlation across pipeline stages</li>
+          <li>Daily-summary digest for your team</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== HOW IT WORKS ============== -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From your stream to root-cause analysis in under five minutes.</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step">
+        <span class="how-num">1</span>
+        <h3>Connect your stream</h3>
+        <p>Point OptiStreamAI at a Kafka topic, Kinesis stream, BigQuery table, Snowflake warehouse, or Databricks table. Setup takes &lt;6 hours.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">2</span>
+        <h3>Learn the baseline</h3>
+        <p>The ensemble model learns your normal patterns over a 7-day window. No manual threshold tuning. No false-positive avalanches.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">3</span>
+        <h3>Detect anomalies</h3>
+        <p>Real-time anomaly scoring. Confidence intervals. Feature contributions explaining exactly why each anomaly fired.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">4</span>
+        <h3>Correlate &amp; remediate</h3>
+        <p>Pipeline correlation map links the anomaly to the specific code change. Suggested runbook for fast rollback.</p>
+      </div>
+    </div>
+    <div class="how-cta">
+      <a href="app/?tour=1" class="btn-primary">See it in action — 2-min auto demo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== EVIDENCE / SOCIAL PROOF ============== -->
+<section class="section section-dark" id="evidence">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow light">Evidence</span>
+      <h2 class="light">Production-validated. Peer-reviewed. Industry-recognized.</h2>
+    </div>
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <span class="ev-pill">Production</span>
+        <h3>Validated at Paramount Global / Pluto TV</h3>
+        <p>Core components — anomaly detection, data validation, AI-driven QA — were built and validated in production at <strong>Paramount Global / Pluto TV</strong> across BigQuery + GCP infrastructure serving millions of users.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="ev-pill">Research</span>
+        <h3>Peer-reviewed in TAJET 2024</h3>
+        <p>Methodology published in <em>The American Journal of Engineering and Technology</em>: <strong>"Utilizing a Scalable AI/ML-Based Data Anomaly Detection Tool in Video Streaming Services."</strong></p>
+      </div>
+      <div class="evidence-card">
+        <span class="ev-pill">Credentials</span>
+        <h3>Founded by IEEE Senior Member</h3>
+        <p>Alexander Motylev — <strong>IEEE Senior Member</strong>, <strong>ACM Professional Member</strong>, former Director of Data Test Engineering at Paramount Global. Featured in <em>AI Time Journal</em>, August 2024.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="ev-pill">Coverage</span>
+        <h3>Aligned with U.S. AI initiatives</h3>
+        <p>Directly addresses priorities in <strong>Executive Order 14179</strong> (Removing Barriers to American AI Leadership) and <strong>OMB M-25-21</strong> (Federal AI use requires data quality assurance).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PRICING / PILOT ============== -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Start with a 14-day pilot. No cost. No commitment.</h2>
+      <p class="section-lede">Every customer relationship begins with a free 14-day technical evaluation against one of your non-production data streams. We deliver a written technical report. Then — and only then — you decide if it's worth a paid pilot.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card featured">
+        <span class="price-badge">Recommended</span>
+        <h3>14-Day Technical Evaluation</h3>
+        <div class="price-amount">$0<span>no commitment</span></div>
+        <ul class="price-bullets">
+          <li>One non-production data stream</li>
+          <li>Anomaly Detection module deployed</li>
+          <li>≤6 hours of integration support</li>
+          <li>2 founder review calls</li>
+          <li>Written technical report at end of pilot</li>
+          <li>Mutual NDA + brief evaluation agreement</li>
+        </ul>
+        <a href="#pilot" class="btn-primary block">Start your evaluation →</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Production Pilot</h3>
+        <div class="price-amount">$1,500<span>per 30 days</span></div>
+        <ul class="price-bullets">
+          <li>Up to 3 production data streams</li>
+          <li>All 4 modules enabled</li>
+          <li>Slack + PagerDuty integration</li>
+          <li>Weekly office hours with founder</li>
+          <li>Quantified ROI report after 30 days</li>
+          <li>Convert to annual contract anytime</li>
+        </ul>
+        <a href="#pilot" class="btn-secondary block">Talk to founder</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Annual SaaS</h3>
+        <div class="price-amount">From $50K<span>annual contract</span></div>
+        <ul class="price-bullets">
+          <li>Unlimited data streams</li>
+          <li>Multi-environment support</li>
+          <li>SSO + RBAC</li>
+          <li>SLA-backed support</li>
+          <li>Dedicated solutions engineer</li>
+          <li>Custom integrations + roadmap input</li>
+        </ul>
+        <a href="#pilot" class="btn-secondary block">Request a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOUNDER ============== -->
+<section class="section section-alt" id="founder">
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-photo">
+        <div class="founder-avatar">AM</div>
+      </div>
+      <div class="founder-copy">
+        <span class="eyebrow">Founder</span>
+        <h2>Built by someone who lived this problem.</h2>
+        <p class="founder-quote">"At Paramount/Pluto TV I watched senior engineers spend half their week chasing data bugs that no observability tool could see. I built OptiStreamAI because the category of streaming-native data quality didn't exist — and the cost of not having it was measured in millions of dollars of leaked revenue. We're building the platform we wished existed when we needed it."</p>
+        <div class="founder-meta">
+          <strong>Alexander Motylev</strong>
+          <span>Founder &amp; Data Test Engineering Expert · Ronex Solutions LLC d/b/a OptiStreamAI</span>
+        </div>
+        <div class="founder-creds">
+          <span>👨‍💻 Former Director of Data Test Engineering, Paramount Global / Pluto TV</span>
+          <span>🎓 M.S. Mechatronics · IEEE Senior Member · ACM Professional Member</span>
+          <span>📄 Peer-reviewed in The American Journal of Engineering and Technology (2024)</span>
+          <span>📰 Featured in AI Time Journal (Aug 2024)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PILOT CTA / EMAIL CAPTURE ============== -->
+<section class="section section-cta" id="pilot">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Start your 14-day evaluation this week.</h2>
+      <p>We'll deploy OptiStreamAI's Anomaly Detection module against one of your non-production data streams and deliver a written technical report. No cost. No PII access. No obligation to extend.</p>
+      <form class="cta-form" id="pilot-form" onsubmit="handlePilotSubmit(event)">
+        <input type="email" name="email" placeholder="you@yourcompany.com" required>
+        <input type="text" name="company" placeholder="Company name" required>
+        <button type="submit" class="btn-primary">Book intro call →</button>
+      </form>
+      <p class="cta-fineprint">We respond within 24 hours. Or <a href="https://calendly.com/optistreamai/pilot-intro">book a 20-min intro directly on Calendly</a>.</p>
+    </div>
+    <div class="cta-alt">
+      <h3>Industry reviewer or research collaborator?</h3>
+      <p>We're seeking 1-2 letters from credible voices in U.S. AI/data infrastructure. 30-min briefing, 1-2 page assessment. Email <a href="mailto:hello@optistreamai.com">hello@optistreamai.com</a> with subject "industry review request."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FAQ ============== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions.</h2>
+    </div>
+    <div class="faq-grid">
+      <details class="faq-item">
+        <summary>How is this different from Datadog or New Relic?</summary>
+        <p>Those tools detect infrastructure failures — CPU spikes, memory leaks, container crashes. OptiStreamAI detects <em>data-quality</em> regressions — when your event stream is technically flowing but the values are wrong, missing, or stale. They're complementary, not overlapping.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is this different from Great Expectations or Soda?</summary>
+        <p>Those are rule-based DQ tools. You write expectations; they check them. They work well for batch data but struggle on streaming workloads where distributions shift continuously. OptiStreamAI's ML-based detection adapts to your data without manual threshold tuning, and we include a self-healing rules engine for the cases where declarative rules <em>are</em> the right answer.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What data does the 14-day evaluation actually require?</summary>
+        <p>One non-production data stream. We work against synthetic or staging data — no PII, no customer records, no production access. The technical report at the end documents what we found and how we'd integrate in production.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can we self-host?</summary>
+        <p>Yes. OptiStreamAI deploys as a Python library (pip install) integrated into your own pipelines, or as Google BigQuery ML models running inside your warehouse — zero infrastructure on our side. Cloud-agnostic: AWS, GCP, Azure, or hybrid.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is OptiStreamAI SOC 2 certified?</summary>
+        <p>SOC 2 Type I attestation is on the roadmap for months 6–12. Type II in months 18–24. During the evaluation period we work entirely on your infrastructure with non-production data, so the SOC 2 timing is decoupled from your pilot.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Who owns the IP for OptiStreamAI?</summary>
+        <p>OptiStreamAI is the proprietary platform of <strong>Ronex Solutions LLC</strong>, a Florida limited liability company. The platform is independently developed and owned. Core methodology is documented in peer-reviewed research (TAJET 2024).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <span class="logo-mark"></span>
+        <span class="logo-text">OptiStreamAI</span>
+      </a>
+      <p>AI-Powered Data Quality &amp; Observability for U.S. Video Streaming.</p>
+      <p class="footer-llc">Ronex Solutions LLC d/b/a OptiStreamAI · Florida, USA</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#product">Modules</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="app/">Live demo</a>
+      <a href="app/?tour=1">Auto-tour (2 min)</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#evidence">Evidence</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/AlexCUzz/OptiStreamAI">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:hello@optistreamai.com">hello@optistreamai.com</a>
+      <a href="https://calendly.com/optistreamai">calendly.com/optistreamai</a>
+      <a href="https://linkedin.com/in/alexandermotylev">LinkedIn</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Ronex Solutions LLC. All rights reserved.</span>
+    <span>OptiStreamAI™ is a trademark of Ronex Solutions LLC.</span>
+  </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="app.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
