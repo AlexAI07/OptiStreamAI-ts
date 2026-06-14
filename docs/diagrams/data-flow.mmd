@@ -1,0 +1,20 @@
+flowchart LR
+  A["Generated telemetry\ngenerators.ts + live tick"] --> B["RawEvent batch"]
+  A --> C["SeriesPoint[] per stream"]
+  B --> D["validateBatch()\nvalidation rule pack"]
+  C --> E["forecastSeries()\nARIMA-style band"]
+  C --> F["multivariateScore()\nIsolationForest-style"]
+  D --> G["DataIssue[] (validation)"]
+  E --> H["Anomaly[]"]
+  F --> H
+  H --> I["DataIssue[] (anomaly)"]
+  H --> J["correlateIncidents()"]
+  J --> K["Incident[]"]
+  K --> L["buildFeedback()"]
+  L --> M["FeedbackItem[]"]
+  C --> N["aggregateSeries() + KPI calc\nmetrics.ts"]
+  N --> O["Dashboard / Ingestion / Anomaly pages"]
+  G --> O
+  H --> P["Anomaly Detection page"]
+  K --> Q["Incidents page"]
+  M --> R["Feedback page"]

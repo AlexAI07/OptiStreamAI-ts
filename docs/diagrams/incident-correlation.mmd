@@ -1,0 +1,11 @@
+flowchart TB
+  A["Anomaly[]"] --> B["group by streamId"]
+  B --> C["sort by ts, cluster anomalies within WINDOW (22 min)"]
+  C --> D["per cluster: pick dominant anomaly (severity, score)"]
+  D --> E["union affected layers + always add 'ML Model'"]
+  D --> F["status from latest-anomaly age\n<18m open / <40m investigating / <75m mitigated / else resolved"]
+  D --> G["deterministic id = INC-hash(streamId+openedAt)"]
+  E --> H["Incident"]
+  F --> H
+  G --> H
+  H --> I["anomalyToIncident map (anomaly.incidentId)"]

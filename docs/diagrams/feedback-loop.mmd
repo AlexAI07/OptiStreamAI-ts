@@ -1,0 +1,16 @@
+flowchart LR
+  I["Incident"] --> F["buildFeedback()"]
+  F --> R{"dominant anomaly type in RETRAIN_TYPES?"}
+  R -- yes --> M["modelUpdateRequired = true\nRetrain model + update rule pack"]
+  R -- no --> N["modelUpdateRequired = false\nrule thresholds confirmed"]
+  M --> S["status from incident status"]
+  N --> S
+  S --> T["lifecycle timeline\nopened -> QA assigned -> root cause -> retrain request -> closed"]
+  T --> U["Feedback page"]
+  U -->|user action| A1["Schedule retrain -> awaiting-retrain"]
+  U -->|user action| A2["Update rule pack -> rule-updated"]
+  U -->|user action| A3["Mark resolved -> closed + incident resolved"]
+  A1 --> O["override maps in store.ts"]
+  A2 --> O
+  A3 --> O
+  O -->|persist across ticks| F

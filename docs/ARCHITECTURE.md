@@ -50,6 +50,8 @@ flowchart TB
   layout --> pages
 ```
 
+_Rendered PNG: [diagrams/system-architecture.png](diagrams/system-architecture.png)_
+
 ## Frontend architecture
 
 - **Entry:** `src/main.tsx` mounts `<App />` wrapped in `<SimulationProvider>`
@@ -100,6 +102,8 @@ flowchart LR
   K --> Q["Incidents page"]
   M --> R["Feedback page"]
 ```
+
+_Rendered PNG: [diagrams/data-flow.png](diagrams/data-flow.png)_
 
 Notes:
 
@@ -162,6 +166,8 @@ flowchart TB
   H --> I["anomalyToIncident map (anomaly.incidentId)"]
 ```
 
+_Rendered PNG: [diagrams/incident-correlation.png](diagrams/incident-correlation.png)_
+
 The deterministic id keeps a cluster's identity stable as it grows on live ticks,
 which is what lets user status changes persist across re-correlation.
 
@@ -187,6 +193,8 @@ flowchart LR
   A3 --> O
   O -->|persist across ticks| F
 ```
+
+_Rendered PNG: [diagrams/feedback-loop.png](diagrams/feedback-loop.png)_
 
 Retrain-driving types are `Schema drift`, `Duplicate event`, `Missing ad beacon`,
 and `CDN cache miss`. Feedback actions write to override maps in the store so they

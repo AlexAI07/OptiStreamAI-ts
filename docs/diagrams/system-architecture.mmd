@@ -1,0 +1,37 @@
+flowchart TB
+  subgraph data["src/data (origin + knowledge)"]
+    seed["seed.ts (PRNG)"]
+    streams["streams.ts (5 streams)"]
+    profiles["anomalyProfiles.ts"]
+    gen["generators.ts (telemetry + detector pass)"]
+  end
+
+  subgraph services["src/services (business logic)"]
+    val["validation.ts"]
+    det["anomalyDetection.ts"]
+    cor["correlation.ts"]
+    fb["feedback.ts"]
+    met["metrics.ts"]
+    store["store.ts (Context + live tick + actions)"]
+  end
+
+  subgraph ui["src/components + src/pages (UI)"]
+    layout["TopNav / FilterRail / PageHeader"]
+    charts["charts (Recharts)"]
+    pages["Dashboard / Ingestion / Anomaly / Incidents / Feedback"]
+  end
+
+  seed --> gen
+  streams --> gen
+  profiles --> gen
+  gen --> store
+  val --> gen
+  det --> gen
+  store --> det
+  store --> cor
+  cor --> fb
+  store --> met
+  store -->|useSim| pages
+  met --> pages
+  charts --> pages
+  layout --> pages
