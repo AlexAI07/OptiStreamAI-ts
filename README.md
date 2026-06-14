@@ -155,6 +155,7 @@ optistreamai/
 - [docs/API_AND_DATA_MODEL.md](docs/API_AND_DATA_MODEL.md) - types, schemas, service functions
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) - common problems and fixes
 - [docs/EXTENDING_OPTISTREAMAI.md](docs/EXTENDING_OPTISTREAMAI.md) - add rules, detectors, widgets, connectors
+- [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) - captured page/workflow screenshots ([docs/screenshots/](docs/screenshots/))
 
 ## Current limitations
 
