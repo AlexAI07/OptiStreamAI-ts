@@ -112,7 +112,7 @@ export function AnomalyDetection() {
         subtitle={
           tab === 'score'
             ? 'Max IsolationForest-style score across selected streams'
-            : `Plays vs forecast with 95% confidence band — ${
+            : `Plays vs forecast with 95% confidence band - ${
                 focusStreamId ? streamName(focusStreamId) : ''
               }`
         }
@@ -229,7 +229,7 @@ export function AnomalyDetection() {
                   <div className="kv">
                     <span className="kv-k">95% band</span>
                     <span className="kv-v">
-                      {selected.lower.toLocaleString()} – {selected.upper.toLocaleString()}
+                      {selected.lower.toLocaleString()} - {selected.upper.toLocaleString()}
                     </span>
                   </div>
                 )}

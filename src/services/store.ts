@@ -351,7 +351,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
               ts,
               level: score >= 0.8 ? 'CRIT' : 'WARN',
               streamId: stream.id,
-              message: `${type} detected (${profile.model}, score ${score.toFixed(2)}) — ${id}`,
+              message: `${type} detected (${profile.model}, score ${score.toFixed(2)}) - ${id}`,
             })
           } else {
             newLogs.push({
@@ -359,7 +359,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
               ts,
               level: point.qualityScore > 92 ? 'OK' : 'INFO',
               streamId: stream.id,
-              message: `ingest ok — ${point.throughput.toLocaleString()} ev/s, lag ${point.lag}s, dq ${point.qualityScore}`,
+              message: `ingest ok - ${point.throughput.toLocaleString()} ev/s, lag ${point.lag}s, dq ${point.qualityScore}`,
             })
           }
         }

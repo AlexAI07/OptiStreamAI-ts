@@ -85,13 +85,13 @@ export function Incidents() {
         />
         <KpiCard
           label="Avg Duration"
-          value={kpis.avgDur ? fmtDuration(kpis.avgDur) : '—'}
+          value={kpis.avgDur ? fmtDuration(kpis.avgDur) : '-'}
           icon={<Clock size={16} color="#8b5cf6" />}
           foot={<span className="muted">open + resolved</span>}
         />
         <KpiCard
           label="MTTR"
-          value={kpis.mttr ? fmtDuration(kpis.mttr) : '—'}
+          value={kpis.mttr ? fmtDuration(kpis.mttr) : '-'}
           icon={<Timer size={16} color="#2dd4bf" />}
           foot={<span className="muted">mean time to resolve</span>}
         />
@@ -101,7 +101,7 @@ export function Incidents() {
         title="Correlation Map"
         subtitle={
           selected
-            ? `${selected.title} — layers touched by ${correlatedAnoms.length} correlated anomalies`
+            ? `${selected.title} - layers touched by ${correlatedAnoms.length} correlated anomalies`
             : 'Select an incident'
         }
         className="section-gap"

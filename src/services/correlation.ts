@@ -122,7 +122,7 @@ function buildIncident(
 
   return {
     id,
-    title: `${dom.type} — ${streamName(streamId)}`,
+    title: `${dom.type} - ${streamName(streamId)}`,
     streamId,
     severity: maxSeverity(cluster),
     status,

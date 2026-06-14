@@ -2,7 +2,7 @@
 // Seeded so the initial dataset is stable across reloads (good for demos
 // and screenshots). The live simulation tick uses an unseeded path.
 
-/** mulberry32 — small, fast, deterministic PRNG. */
+/** mulberry32 - small, fast, deterministic PRNG. */
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0
   return function () {

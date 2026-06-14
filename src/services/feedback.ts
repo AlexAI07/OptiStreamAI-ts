@@ -102,7 +102,7 @@ export function buildFeedback(
       modelUpdateRequired: retrain,
       modelUpdate: retrain
         ? `Retrain anomaly model + update rule pack for "${type}"`
-        : 'No model change — rule thresholds confirmed',
+        : 'No model change - rule thresholds confirmed',
       status,
       timeline: buildTimeline(inc, status),
       updatedAt: inc.resolvedAt ?? inc.openedAt,

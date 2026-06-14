@@ -4,7 +4,7 @@
 // Produces realistic minute-level streaming telemetry for the five
 // reference streams, plants a handful of anomaly episodes, then runs the
 // statistical detectors (anomalyDetection.ts) over the data so that the
-// surfaced anomalies are the genuine output of detection — not hand-typed.
+// surfaced anomalies are the genuine output of detection - not hand-typed.
 // Also emits raw events for the deterministic validator and ingestion logs.
 // ============================================================
 
@@ -404,19 +404,19 @@ function buildSummary(
         cols.latency_ms[i] / Math.max(1, baselineOf('latency_ms', cols)),
       )}× baseline) with rising rebuffering on ${stream.name}.`
     case 'ETL delay':
-      return `Ingestion lag ${cols.lag[i]}s on ${stream.name} — events arriving late to BigQuery.`
+      return `Ingestion lag ${cols.lag[i]}s on ${stream.name} - events arriving late to BigQuery.`
     case 'Timestamp gap':
       return `Plays ${cols.plays[i]} vs forecast ${Math.round(
         forecastPlays,
-      )} — gap in the event timeline on ${stream.name}.`
+      )} - gap in the event timeline on ${stream.name}.`
     case 'Duplicate event':
       return `Plays ${cols.plays[i]} above forecast ${Math.round(
         forecastPlays,
-      )} — duplicate-event inflation on ${stream.name}.`
+      )} - duplicate-event inflation on ${stream.name}.`
     case 'Missing ad beacon':
       return `Ad beacon rate ${(cols.adBeaconRate[i] * 100).toFixed(
         1,
-      )}% on ${stream.name} — impressions firing without beacons.`
+      )}% on ${stream.name} - impressions firing without beacons.`
     case 'Buffering spike':
       return `Buffer ${cols.buffer_ms[i]}ms on ${stream.name} with plays dipping below forecast.`
     case 'Regional outage':
@@ -424,7 +424,7 @@ function buildSummary(
         forecastPlays,
       )}) with error surge on ${stream.name}.`
     case 'Schema drift':
-      return `Error/reject surge on ${stream.name} — ${cols.errors[i]} errors/min, likely schema change.`
+      return `Error/reject surge on ${stream.name} - ${cols.errors[i]} errors/min, likely schema change.`
     default:
       return `Anomaly on ${stream.name} (metric ${m}).`
   }
@@ -493,7 +493,7 @@ function generateLogs(
       a.ts,
       a.severity === 'critical' ? 'CRIT' : 'WARN',
       a.streamId,
-      `${a.type} detected (${a.model}, score ${a.score.toFixed(2)}) — ${a.id}`,
+      `${a.type} detected (${a.model}, score ${a.score.toFixed(2)}) - ${a.id}`,
     )
   }
   // healthy heartbeat lines
@@ -504,7 +504,7 @@ function generateLogs(
         p.ts,
         p.qualityScore > 92 ? 'OK' : 'INFO',
         sid,
-        `ingest ok — ${p.throughput.toLocaleString()} ev/s, lag ${p.lag}s, dq ${p.qualityScore}`,
+        `ingest ok - ${p.throughput.toLocaleString()} ev/s, lag ${p.lag}s, dq ${p.qualityScore}`,
       )
     }
   }

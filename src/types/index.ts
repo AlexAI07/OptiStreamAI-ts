@@ -1,5 +1,5 @@
 // ============================================================
-// OptiStreamAI — core domain model
+// OptiStreamAI - core domain model
 // Shared types used across data generation, services and UI.
 // ============================================================
 
@@ -16,7 +16,7 @@ export interface Stream {
   region: RegionCode
   type: StreamType
   platform: DeliveryPlatform
-  /** expected steady-state plays/min — used as forecasting baseline */
+  /** expected steady-state plays/min - used as forecasting baseline */
   baselinePlays: number
 }
 

@@ -143,7 +143,7 @@ export function Dashboard() {
                       <span style={{ textTransform: 'capitalize' }}>{st}</span>
                     </div>
                     <div className="dim mono" style={{ fontSize: 11 }}>
-                      DQ {last ? last.qualityScore : '—'}
+                      DQ {last ? last.qualityScore : '-'}
                     </div>
                   </div>
                 </div>

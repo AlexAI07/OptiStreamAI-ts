@@ -3,7 +3,7 @@
 // ------------------------------------------------------------
 // Two detectors operate on generated time-series telemetry:
 //
-//  1. ArimaForecastDetector  — univariate forecast + confidence bounds
+//  1. ArimaForecastDetector  - univariate forecast + confidence bounds
 //     on a primary KPI (plays). A point that falls outside the predicted
 //     interval is a candidate anomaly. Implemented here with a clean
 //     statistical surrogate (Holt-style exponential smoothing + residual
@@ -11,13 +11,13 @@
 //     statsmodels ARIMA(p,d,q) call returns (predicted_mean, conf_int),
 //     so a true ARIMA backend can be dropped in behind `forecastSeries`.
 //
-//  2. IsolationForestDetector — multivariate scoring across several
+//  2. IsolationForestDetector - multivariate scoring across several
 //     features (plays deviation, buffer_ms, latency_ms, errors, ad beacon
 //     rate, lag). Implemented as a normalized robust z-score aggregation
 //     (a clean statistical stand-in for sklearn IsolationForest), exposing
 //     per-feature contributions like SHAP/feature-attribution would.
 //
-// Both are pure functions over numeric series — no external services.
+// Both are pure functions over numeric series - no external services.
 // Swap the internals for trained models without touching callers.
 // ============================================================
 
