@@ -175,3 +175,14 @@ optistreamai/
 - **Notifications are visual only** (in-app log/badges); no Slack/email/webhook
   integration is implemented.
 - **Desktop/laptop oriented** layout; not optimized for small screens.
+
+## Research benchmark
+
+The detection method, a labeled synthetic fault dataset generator and a
+benchmark against standard baselines live in the Python repository
+([AlexAI07/OptiStreamAI](https://github.com/AlexAI07/OptiStreamAI), see
+`docs/BENCHMARK.md`).
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
